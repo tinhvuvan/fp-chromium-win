@@ -366,7 +366,19 @@ def main():
 
     # Run ninja
     if args.ci:
-        _run_build_process_timeout(*ninja_commandline, timeout=3.5*60*60)
+        deadline = time.monotonic() + 3.5*60*60
+        # Fail fast: compile the sources touched by patches/fingerprint first, so a
+        # porting error surfaces in the first stage instead of after ~30 hours.
+        preflight_ok = Path('out', 'Default', '.fingerprint_preflight_ok')
+        preflight_list = _ROOT_DIR / 'patches' / 'fingerprint' / 'preflight_sources.txt'
+        if preflight_list.exists() and not preflight_ok.exists():
+            sources = [s.strip() for s in preflight_list.read_text(encoding=ENCODING).splitlines() if s.strip()]
+            preflight_commandline = ninja_commandline[:ninja_commandline.index('chrome')]
+            preflight_commandline += ['../../{}^'.format(s) for s in sources]
+            get_logger().info('Preflight: compiling %d patched sources first', len(sources))
+            _run_build_process_timeout(*preflight_commandline, timeout=max(60, deadline - time.monotonic()))
+            preflight_ok.touch()
+        _run_build_process_timeout(*ninja_commandline, timeout=max(60, deadline - time.monotonic()))
         # package
         os.chdir(_ROOT_DIR)
         subprocess.run([sys.executable, 'package.py', '--cpu-arch', '32bit' if args.x86 else 'arm' if args.arm else '64bit'])
