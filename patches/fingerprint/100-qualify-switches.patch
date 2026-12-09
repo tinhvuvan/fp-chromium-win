@@ -319,7 +319,7 @@ index 7db4e91..36a1064 100644
      static const float kDeviceMemoryValues[] = {8, 16, 32};
      return kDeviceMemoryValues[fingerprint % 3];
 diff --git a/third_party/blink/renderer/core/html/canvas/html_canvas_element.cc b/third_party/blink/renderer/core/html/canvas/html_canvas_element.cc
-index 2989dcf..af44ed6 100644
+index 0896756..4e272ab 100644
 --- a/third_party/blink/renderer/core/html/canvas/html_canvas_element.cc
 +++ b/third_party/blink/renderer/core/html/canvas/html_canvas_element.cc
 @@ -1443,9 +1443,9 @@ String HTMLCanvasElement::ToDataURLInternal(
@@ -480,7 +480,7 @@ index 2570c04..2c4c69d 100644
  }
  
 diff --git a/third_party/blink/renderer/modules/webgl/webgl_rendering_context_base.cc b/third_party/blink/renderer/modules/webgl/webgl_rendering_context_base.cc
-index d4db79b..50f2124 100644
+index 98f42d8..9401eb8 100644
 --- a/third_party/blink/renderer/modules/webgl/webgl_rendering_context_base.cc
 +++ b/third_party/blink/renderer/modules/webgl/webgl_rendering_context_base.cc
 @@ -5502,9 +5502,9 @@ void WebGLRenderingContextBase::ReadPixelsHelper(GLint x,

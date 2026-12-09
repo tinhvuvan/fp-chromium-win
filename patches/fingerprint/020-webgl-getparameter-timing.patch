@@ -47,7 +47,7 @@ index 94d4b1d..93b9ac0 100644
  // |range| (min,max) and |*precision| when overridden; false otherwise.
  bool TryGetWebGLShaderPrecision(unsigned shader_type,
 diff --git a/third_party/blink/renderer/modules/webgl/webgl_rendering_context_base.cc b/third_party/blink/renderer/modules/webgl/webgl_rendering_context_base.cc
-index b758145..d4db79b 100644
+index 5fe016c..98f42d8 100644
 --- a/third_party/blink/renderer/modules/webgl/webgl_rendering_context_base.cc
 +++ b/third_party/blink/renderer/modules/webgl/webgl_rendering_context_base.cc
 @@ -4318,6 +4318,7 @@ ScriptValue WebGLRenderingContextBase::getParameter(ScriptState* script_state,

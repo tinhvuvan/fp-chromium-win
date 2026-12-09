@@ -1,5 +1,5 @@
 diff --git a/third_party/blink/renderer/core/html/canvas/html_canvas_element.cc b/third_party/blink/renderer/core/html/canvas/html_canvas_element.cc
-index 5d9d963..2989dcf 100644
+index 5d9d963..0896756 100644
 --- a/third_party/blink/renderer/core/html/canvas/html_canvas_element.cc
 +++ b/third_party/blink/renderer/core/html/canvas/html_canvas_element.cc
 @@ -34,6 +34,7 @@
@@ -18,7 +18,7 @@ index 5d9d963..2989dcf 100644
  #include "build/build_config.h"
  #include "cc/layers/texture_layer.h"
  #include "cc/trees/layer_tree_host.h"
-@@ -1438,6 +1440,56 @@ String HTMLCanvasElement::ToDataURLInternal(
+@@ -1438,6 +1440,57 @@ String HTMLCanvasElement::ToDataURLInternal(
  
    scoped_refptr<StaticBitmapImage> image_bitmap = Snapshot(source_buffer);
    if (image_bitmap) {
@@ -40,7 +40,8 @@ index 5d9d963..2989dcf 100644
 +      size_t row_bytes = image_info.minRowBytes();
 +      size_t buffer_size = image_info.computeMinByteSize();
 +
-+      if (buffer_size > 0 && buffer_size <= partition_alloc::MaxDirectMapped()) {
++      // Chromium 158 has no partition_alloc::MaxDirectMapped(); same intent: refuse huge buffers
++      if (buffer_size > 0 && buffer_size <= static_cast<size_t>(std::numeric_limits<int32_t>::max())) {
 +        std::vector<uint8_t> pixel_buffer(buffer_size);
 +
 +        // 从原始图像读取像素数据到我们的副本中

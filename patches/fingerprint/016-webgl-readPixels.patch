@@ -1,5 +1,5 @@
 diff --git a/third_party/blink/renderer/modules/webgl/webgl_rendering_context_base.cc b/third_party/blink/renderer/modules/webgl/webgl_rendering_context_base.cc
-index 56cebc1..b758145 100644
+index 56cebc1..5fe016c 100644
 --- a/third_party/blink/renderer/modules/webgl/webgl_rendering_context_base.cc
 +++ b/third_party/blink/renderer/modules/webgl/webgl_rendering_context_base.cc
 @@ -32,6 +32,7 @@
@@ -55,7 +55,7 @@ index 56cebc1..b758145 100644
 +      SkImageInfo image_info = SkImageInfo::Make(width, height, color_type, alpha_type);
 +
 +      // 调用指纹保护函数修改已读取的像素数据
-+      StaticBitmapImage::ShuffleSubchannelColorData(data, image_info, 0, 0);
++      StaticBitmapImage::ShuffleSubchannelColorData(data, image_info);
 +    }
    }
  }
