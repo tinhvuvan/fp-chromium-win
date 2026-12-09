@@ -374,6 +374,7 @@ def main():
         if preflight_list.exists() and not preflight_ok.exists():
             sources = [s.strip() for s in preflight_list.read_text(encoding=ENCODING).splitlines() if s.strip()]
             preflight_commandline = ninja_commandline[:ninja_commandline.index('chrome')]
+            preflight_commandline += ['-k', '0']   # keep going: report every porting error in one run
             preflight_commandline += ['../../{}^'.format(s) for s in sources]
             get_logger().info('Preflight: compiling %d patched sources first', len(sources))
             _run_build_process_timeout(*preflight_commandline, timeout=max(60, deadline - time.monotonic()))

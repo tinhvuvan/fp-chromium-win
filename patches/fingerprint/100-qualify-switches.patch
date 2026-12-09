@@ -190,10 +190,10 @@ index 71d81a8..ceb36d9 100644
      std::string combined_x = seed_str + "offset_x";
      std::string combined_y = seed_str + "offset_y";
 diff --git a/third_party/blink/renderer/core/dom/element.cc b/third_party/blink/renderer/core/dom/element.cc
-index 66b9b72..5597d66 100644
+index f4eaf4a..2d53474 100644
 --- a/third_party/blink/renderer/core/dom/element.cc
 +++ b/third_party/blink/renderer/core/dom/element.cc
-@@ -3508,9 +3508,9 @@ DOMRectList* Element::getClientRects() {
+@@ -3509,9 +3509,9 @@ DOMRectList* Element::getClientRects() {
                                                       *element_layout_object);
    }
    const base::CommandLine* command_line = base::CommandLine::ForCurrentProcess();
@@ -206,7 +206,7 @@ index 66b9b72..5597d66 100644
      if (!ShouldSkipClientRectsOffset()) {
        for (auto& rect : rects) {
          rect.Offset(GetDocument().GetNoiseFactorX(), GetDocument().GetNoiseFactorY());
-@@ -3604,9 +3604,9 @@ gfx::RectF Element::GetBoundingClientRectNoLifecycleUpdate() const {
+@@ -3605,9 +3605,9 @@ gfx::RectF Element::GetBoundingClientRectNoLifecycleUpdate() const {
    GetDocument().AdjustRectForScrollAndAbsoluteZoom(result,
                                                     *element_layout_object);
    const base::CommandLine* command_line = base::CommandLine::ForCurrentProcess();
