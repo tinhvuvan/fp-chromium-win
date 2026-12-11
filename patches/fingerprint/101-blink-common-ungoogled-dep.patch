@@ -1,0 +1,13 @@
+diff --git a/third_party/blink/common/BUILD.gn b/third_party/blink/common/BUILD.gn
+--- a/third_party/blink/common/BUILD.gn
++++ b/third_party/blink/common/BUILD.gn
+@@ -306,6 +306,9 @@
+ 
+   deps = [
+     "//base",
++    # fingerprint: user_agent_metadata.cc reads the ungoogled switches; without this
++    # dep, binaries that link blink/common but not chrome.dll (chromedriver) fail to link
++    "//components/ungoogled:ungoogled_switches",
+     "//build:android_buildflags",
+     "//build:chromecast_buildflags",
+     "//media",

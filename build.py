@@ -367,6 +367,19 @@ def main():
     # Run ninja
     if args.ci:
         deadline = time.monotonic() + 3.5*60*60
+        # A resumed build (tree restored from an earlier run's artifact) skipped the patch step:
+        # apply the patches listed in resume_hotfixes.txt that the restored tree does not have yet.
+        hotfix_list = _ROOT_DIR / 'patches' / 'fingerprint' / 'resume_hotfixes.txt'
+        if hotfix_list.exists():
+            patch_bin = str(Path(_PATCH_BIN_RELPATH))
+            for name in [s.strip() for s in hotfix_list.read_text(encoding=ENCODING).splitlines() if s.strip()]:
+                patch_file = str(_ROOT_DIR / 'patches' / name)
+                applied = subprocess.run([patch_bin, '-p1', '-R', '--dry-run', '--ignore-whitespace', '-i', patch_file],
+                                         capture_output=True).returncode == 0
+                if not applied:
+                    get_logger().info('Resume hotfix: applying %s', name)
+                    subprocess.run([patch_bin, '-p1', '--ignore-whitespace', '--no-backup-if-mismatch', '-i', patch_file],
+                                   check=True)
         # Fail fast: compile the sources touched by patches/fingerprint first, so a
         # porting error surfaces in the first stage instead of after ~30 hours.
         preflight_ok = Path('out', 'Default', '.fingerprint_preflight_ok')

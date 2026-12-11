@@ -23,8 +23,15 @@ async function run() {
     const artifactName = x86 ? 'build-artifact-x86' : (arm ? 'build-artifact-arm' : 'build-artifact');
 
     if (from_artifact) {
-        await exec.exec(process.execPath, [`${import.meta.dirname}\\download.js`, artifactName,
-            'C:\\ungoogled-chromium-windows\\build']);
+        const resumeRunId = core.getInput('resume_run_id', {required: false});
+        const dlArgs = [`${import.meta.dirname}\\download.js`, artifactName, 'C:\\ungoogled-chromium-windows\\build'];
+        if (resumeRunId) {
+            console.log(`Resuming from run ${resumeRunId}`);
+            dlArgs.push(resumeRunId, process.env.GITHUB_REPOSITORY);
+        }
+        await exec.exec(process.execPath, dlArgs, {
+            env: {...process.env, RESUME_TOKEN: core.getInput('token', {required: false})}
+        });
         await exec.exec('7z', ['x', 'C:\\ungoogled-chromium-windows\\build\\artifacts.zip',
             '-oC:\\ungoogled-chromium-windows\\build', '-y']);
         await io.rmRF('C:\\ungoogled-chromium-windows\\build\\artifacts.zip');

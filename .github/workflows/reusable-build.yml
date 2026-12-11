@@ -14,6 +14,10 @@ on:
         type: boolean
         required: false
         default: false
+      resume_run_id:
+        type: string
+        required: false
+        default: ''
 
 jobs:
   build-1:
@@ -31,7 +35,8 @@ jobs:
         uses: ./.github/actions/stage
         with:
           finished: false
-          from_artifact: false
+          from_artifact: ${{ inputs.resume_run_id != '' }}
+          resume_run_id: ${{ inputs.resume_run_id }}
           x86: ${{ inputs.x86 }}
           arm: ${{ inputs.arm }}
     outputs:

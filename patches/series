@@ -42,3 +42,4 @@ fingerprint/018-timezone.patch
 fingerprint/020-webgl-getparameter-timing.patch
 fingerprint/021-device-memory-cap.patch
 fingerprint/100-qualify-switches.patch
+fingerprint/101-blink-common-ungoogled-dep.patch
